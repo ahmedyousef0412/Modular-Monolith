@@ -12,6 +12,7 @@ public sealed record Error(string Code, string Description)
     public const string NotFoundCode = "Error.NotFound";
     public const string ValidationCode = "Error.Validation";
     public const string ConflictCode = "Error.Conflict"; 
+    public const string DuplicateCode = "Error.Duplicate"; 
 
 
     public static Error NotFound(string resourceName, object resourceId) =>
@@ -23,5 +24,10 @@ public sealed record Error(string Code, string Description)
     public static Error Conflict(string description) =>
         new(ConflictCode, description);
 
+
+    public static Error Duplicate(string description) =>
+       new(DuplicateCode, description);
     public override string ToString() => Code;
+
+   
 }

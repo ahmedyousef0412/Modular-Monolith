@@ -49,7 +49,13 @@ public class ProductsController(IMediator mediator) : ControllerBase
     public async Task<IActionResult> Create([FromBody] CreateProductCommand command, CancellationToken cancellationToken)
     {
        var result =  await mediator.Send(command,cancellationToken);
-        return CreatedAtAction(nameof(GetProductById), new { id = result.Value }, new { id = result.Value });
+        if (result.IsFailure)
+            return BadRequest(result.Error);
+
+        return CreatedAtAction(
+            nameof(GetProductById),
+            new { id = result.Value },
+            new { id = result.Value });
     }
 
 

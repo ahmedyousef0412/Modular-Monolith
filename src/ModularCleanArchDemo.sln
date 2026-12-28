@@ -43,6 +43,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Identity.Application", "Mod
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuildingBlocks.Application", "BuildingBlocks\BuildingBlocks.Application\BuildingBlocks.Application.csproj", "{C62A1896-F997-A4D3-523C-95B1FE11EE99}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inventory.UnitTests", "tests\Inventory.UnitTests\Inventory.UnitTests.csproj", "{EEECBF3F-CC98-4788-9491-D55DC7422047}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -233,6 +237,18 @@ Global
 		{C62A1896-F997-A4D3-523C-95B1FE11EE99}.Release|x64.Build.0 = Release|Any CPU
 		{C62A1896-F997-A4D3-523C-95B1FE11EE99}.Release|x86.ActiveCfg = Release|Any CPU
 		{C62A1896-F997-A4D3-523C-95B1FE11EE99}.Release|x86.Build.0 = Release|Any CPU
+		{EEECBF3F-CC98-4788-9491-D55DC7422047}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EEECBF3F-CC98-4788-9491-D55DC7422047}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EEECBF3F-CC98-4788-9491-D55DC7422047}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{EEECBF3F-CC98-4788-9491-D55DC7422047}.Debug|x64.Build.0 = Debug|Any CPU
+		{EEECBF3F-CC98-4788-9491-D55DC7422047}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{EEECBF3F-CC98-4788-9491-D55DC7422047}.Debug|x86.Build.0 = Debug|Any CPU
+		{EEECBF3F-CC98-4788-9491-D55DC7422047}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EEECBF3F-CC98-4788-9491-D55DC7422047}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EEECBF3F-CC98-4788-9491-D55DC7422047}.Release|x64.ActiveCfg = Release|Any CPU
+		{EEECBF3F-CC98-4788-9491-D55DC7422047}.Release|x64.Build.0 = Release|Any CPU
+		{EEECBF3F-CC98-4788-9491-D55DC7422047}.Release|x86.ActiveCfg = Release|Any CPU
+		{EEECBF3F-CC98-4788-9491-D55DC7422047}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -255,6 +271,7 @@ Global
 		{0381A6DE-0E79-BA74-463B-19D069306550} = {CB936FEE-8DE7-4E3E-A7C7-F7E5B612A42C}
 		{DDB5D5BB-6C55-9780-06FE-62A259876F58} = {CB936FEE-8DE7-4E3E-A7C7-F7E5B612A42C}
 		{C62A1896-F997-A4D3-523C-95B1FE11EE99} = {7266C4A9-E384-DC00-0EB6-47F6002CFBA7}
+		{EEECBF3F-CC98-4788-9491-D55DC7422047} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {39066018-9301-44A3-B65A-B2B4A6AD67CD}

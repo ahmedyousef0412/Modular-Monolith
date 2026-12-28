@@ -1,37 +1,35 @@
-﻿using BuildingBlocks.Application.CQRS;
-using Inventory.Application.Abstractions;
-using Inventory.Domain.Entity;
-using SharedKernel.Domain;
-using SharedKernel.Exceptions;
-
+﻿
 namespace Inventory.Application.Commands.ProductCommands;
 
-public class CreateProductCommandHandler : ICommandHandler<CreateProductCommand, Guid>
+public class CreateProductCommandHandler(IProductRepository repository, IInventoryUnitOfWork unitOfWork) 
+    : ICommandHandler<CreateProductCommand, Guid>
 {
 
-    private readonly IProductRepository _repository;
-    private readonly IInventoryUnitOfWork _unitOfWork;
-
-    public CreateProductCommandHandler(IProductRepository repository, IInventoryUnitOfWork unitOfWork)
-    {
-        _repository = repository;
-        _unitOfWork = unitOfWork;
-    }
+    private readonly IProductRepository _repository = repository;
+    private readonly IInventoryUnitOfWork _unitOfWork = unitOfWork;
 
     public async Task<Result<Guid>> Handle(CreateProductCommand request, CancellationToken cancellationToken)
     {
-       
-        var exists= await _repository.ExistsAsync(request.Sku, cancellationToken);
-
-        if (exists)
-            throw new DomainException($"Product with SKU '{request.Sku}' already exists.");
 
         var product = Product.Create(request.Name, request.Sku, request.Description, request.Price);
 
-
         _repository.Add(product);
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return Result.Success(product.Id);
+        try
+        {
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            return Result.Success(product.Id);
+        }
+
+
+        catch (DbUpdateException ex) when (ex.InnerException != null)
+        {
+            return Result.Failure<Guid>(Error.Duplicate($"Product with SKU '{request.Sku}' already exists."));
+        }
+
+
     }
+
 }
+
+

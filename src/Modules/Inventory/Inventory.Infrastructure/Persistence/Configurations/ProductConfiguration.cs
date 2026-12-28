@@ -22,9 +22,18 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
 
         builder.Property(p => p.Sku)
             .IsRequired()
+            
             .HasMaxLength(50);
 
-       
+        builder.HasIndex(p => p.Sku)
+            .IsUnique()
+            .HasDatabaseName("IX_Products_Sku_Unique"); ;
+
+
+
+        builder.Property(p => p.RowVersion)
+            .IsRowVersion();
+            
 
 
 
