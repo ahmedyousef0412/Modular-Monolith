@@ -13,7 +13,7 @@ public class Product : BaseEntity
 
     public decimal Price { get; private set; }
 
-
+    public byte[] RowVersion { get; private set; } // For optimistic concurrency
 
 
     private Product() { } // Private constructor for EF Core

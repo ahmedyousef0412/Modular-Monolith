@@ -25,6 +25,8 @@ export class Header {
 
   logout() {
     this.isDropdownOpen = false;
-    this.authFacade.logout(); 
+    // logout() returns a cold Observable: subscribe or nothing happens.
+    // Local session is cleared on both success and error inside the facade.
+    this.authFacade.logout().subscribe({ error: () => {} });
   }
 }
