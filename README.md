@@ -103,6 +103,7 @@ src/
 │   ├── Inventory/  { Api, Application, Domain, Infrastructure }
 │   └── Sales/      { Api, Application, Domain, Infrastructure }
 ├── tests/
+│   ├── BuildingBlocks.UnitTests/ # xUnit
 │   └── Inventory.UnitTests/      # xUnit + NSubstitute
 ├── FrontEnd/                     # Angular 20 SPA
 └── ModularCleanArchDemo.sln
@@ -143,7 +144,7 @@ Orders.
 |---|---|
 | Validation | FluentValidation validators run by `ValidationBehavior<,>` |
 | Logging | `LoggingBehavior<,>` around every MediatR request |
-| Error handling | `GlobalExceptionHandlerMiddleware` maps domain and not-found exceptions to HTTP responses |
+| Error handling | `GlobalExceptionHandlerMiddleware` maps `ValidationException` → 400 (with per-field `errors`), `NotFoundException` → 404, `DomainException` → 400, and anything else → 500 with a generic message (details are logged, never returned) |
 | Expected failures | `Result` / `Result<T>` with typed `Error` codes (`NotFound`, `Validation`, `Conflict`, `Duplicate`) |
 | Auditing | `AuditableEntityInterceptor` + `IAuditableEntity`, using `ICurrentUserService` |
 | Soft delete | `ISoftDeletable` / `BaseEntity.IsDeleted` |
@@ -272,6 +273,8 @@ Other scripts: `npm run build`, `npm test` (Karma/Jasmine), `npm run serve:ssr:F
 cd src
 dotnet test
 ```
+
+`tests/BuildingBlocks.UnitTests` (xUnit) covers how `GlobalExceptionHandlerMiddleware` maps each exception type to a status code and response body.
 
 `tests/Inventory.UnitTests` (xUnit + NSubstitute) covers:
 - `Product` domain invariants
